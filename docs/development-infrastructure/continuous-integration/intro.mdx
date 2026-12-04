@@ -1,173 +1,89 @@
 ---
 id: intro
 title: Continuous Integration
-description: "Continuous integration for FINOS on GitHub: ODP, automated builds, tests, and quality checks that keep open finance codebases reliable in every language."
+description: "Continuous integration for FINOS on GitHub: GitHub Actions, automated builds, tests, and quality checks that keep open finance codebases reliable in every language."
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Continuous Integration (CI) runs validation automatically at commit and merge time, helping teams detect problems earlier. CI setup is language- and ecosystem-specific (see `Release and deployment` below).
 
-The Open Developer Platform helps FINOS projects adopt CI tools and services, including options provided by vendors that support the FINOS community, like GitHub and RedHat.
+FINOS projects use GitHub Actions for continuous integration.
 
 The sections below cover CI engines used across FINOS projects. While many projects historically used Travis CI, most have moved toward GitHub Actions since [its release in 2019](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/).
 
 ## GitHub Actions
 GitHub gives the ability to create, reuse and share actions, which can be easily described as workloads that can be triggered on a wide range of events.
 
-Actions can be only defined at repository level, creating a `YAML` file in the `.github/workflows` folder. The `Actions` tab available in `github.com` web UI will list the actions defined and show the execution logs.
+Workflows are defined per repository, as `YAML` files in the `.github/workflows` folder. A workflow can also call a [reusable workflow](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) stored in another repository, so the same steps can be shared across projects. The `Actions` tab in the `github.com` web UI lists the workflows and shows their execution logs.
 
-The Open Developer Platform uses GitHub Actions for the following use cases:
-- <a href={useBaseUrl('docs/development-infrastructure/project-documentation')}>Building and publishing Project websites</a>
+FINOS project websites are deployed via Netlify; see <a href={useBaseUrl('docs/development-infrastructure/project-documentation')}>Project Documentation</a>.
 
-To learn how to use GitHub Actions, start reading [https://help.github.com/en/actions](https://help.github.com/en/actions).
-When it's time to start writing your first `.yml` file, we found extremely helpful the following resources:
-- [Using the GITHUB_TOKEN in a workflow](https://help.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token#using-the-github_token-in-a-workflow)
-- [Context and expression syntax](https://help.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions)
-- [Event Types & Payloads](https://developer.github.com/v3/activity/events/types/)
+To learn how to use GitHub Actions, start with the [GitHub Actions documentation](https://docs.github.com/en/actions).
+When it's time to start writing your first `.yml` file, these references are helpful:
+- [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [Contexts](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts) and [expressions](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions)
+- [Using the `GITHUB_TOKEN` in a workflow](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token)
+- [Using secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+- [Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
+- [OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect)
+- [Keeping your actions up to date with Dependabot](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/auto-update-actions)
+- [Artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
 
-### Example of Configuring Integration Testing
-In order to run this sample (some Symphony sample bots), the Travis build needs to be configured to add the following items:
+### Example workflow
 
-```
-# Download certificate before the build script runs
-before_script: "curl -s https://raw.githubusercontent.com/symphonyoss/contrib-toolbox/master/scripts/download-files.sh | bash"
-```
+The following workflow runs a build on every pull request and on every push to `main`. It gives the `GITHUB_TOKEN` read-only access and pins the action to a full commit SHA:
 
-```
-# Define environment variables with Symphony Pod endpoints
-env:
- global:
-  - FOUNDATION_API_URL=https://foundation-dev-api.symphony.com
-  - FOUNDATION_POD_URL=https://foundation-dev.symphony.com
-  - SESSIONAUTH_URL=$FOUNDATION_API_URL/sessionauth
-  - KEYAUTH_URL=$FOUNDATION_API_URL/keyauth
-  - POD_URL=$FOUNDATION_POD_URL/pod
-  - AGENT_URL=$FOUNDATION_POD_URL/agent
-```
+```yml
+name: CI
 
-At this point, the certificates are in place and downloaded into the build box; integration tests can resolve User Identity certificates by accessing environment variables.
+on:
+  pull_request:
+  push:
+    branches: [main]
 
-The [symphony-java-sample-bots](https://github.com/symphonyoss/symphony-java-sample-bots/) was amongst the first Foundation projects that was enabled to run integration tests from Travis CI; the [Travis build logs](https://travis-ci.org/symphonyoss/symphony-java-sample-bots/) for this project show the info below.
+permissions:
+  contents: read
 
-- The (hidden) environment variables that identify User Identity certificates (in this case 2, one for the message sender, one for the message receiver)
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-```
-# Setting environment variables from repository settings
-$ export DOWNLOAD_PATH=[secure]
-$ export DOWNLOAD_ITEMS=[secure]
-$ export TRUSTSTORE_FILE=[secure]
-$ export TRUSTSTORE_PASSWORD=[secure]
-$ export BOT_USER_EMAIL=[secure]
-$ export BOT_USER_CERT_FILE=[secure]
-$ export SENDER_USER_EMAIL=[secure]
-$ export SENDER_USER_CERT_FILE=[secure]
-$ export DOWNLOAD_HOST=[secure]
-$ export SENDER_USER_CERT_PASSWORD=[secure]
-$ export BOT_USER_CERT_PASSWORD=[secure]
+      - name: Build and test
+        run: make test # replace with your project's build command
 ```
 
-- The integration test logs of a successful run
+### Hardening checklist
 
-```
--------------------------------------------------------
- T E S T S
--------------------------------------------------------
-Running org.symphonyoss.simplebot.EchoBotIT
-chat initialised
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.132 sec - in org.symphonyoss.simplebot.EchoBotIT
- 
-Results :
- 
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-```
+- **Set least-privilege `permissions:`.** Set `permissions: contents: read` at the top of each workflow, and grant extra permissions only to the job that needs them. Without a `permissions:` block, the `GITHUB_TOKEN` gets the repository or organization default, which can be read-write.
+- **Pin actions to a full commit SHA.** Tags such as `v7` can be moved to point at different code; a commit SHA cannot. Add the full version as a comment, for example `# v7.0.1`, so reviewers can see what the SHA refers to.
+- **Keep pinned actions up to date with Dependabot.** Add a `.github/dependabot.yml` file with a `github-actions` entry, so Dependabot opens pull requests that update the SHA and the version comment together:
+  ```yml
+  version: 2
+  updates:
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+        interval: weekly
+  ```
+- **Scope secrets to the step that uses them.** Pass a secret through the `env:` of the step that needs it, not the `env:` of the whole workflow, so other steps cannot read it. In the same way, pass `${{ }}` expressions to `run:` scripts through `env:` rather than writing them inline in the script, to avoid script injection.
+- **Use OpenID Connect (OIDC) instead of long-lived credentials.** Many registries and cloud providers accept a short-lived OIDC token from GitHub Actions, so no password or API token needs to be stored as a secret. The job needs `permissions: id-token: write`. The language pages below show trusted publishing where the registry supports it.
+- **Be careful with `pull_request_target`.** Workflows triggered by `pull_request_target` run with the base repository's secrets and a token that can write. Never check out and run code from the pull request in such a workflow; see [Preventing pwn requests](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/).
+- **Attest what you publish.** [Artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) (for example with `actions/attest-build-provenance`) let users verify that a package or image was built by your workflow.
 
-#### Known Certificate Issues
-```
-Caused by: javax.crypto.BadPaddingException: Given final block not properly padded at
-org.symphonyoss.simplebot.EchoBotIT.sendAndReceiveEcho(EchoBotIT.java:64)
-```
-This basically means that the certificate password is wrong; to validate the certificate using the following command:
-```
-openssl pkcs12 -info -nodes \
--in <certificate_path> \
--passin pass:<certificate_password>
-```
-
-Reminder for Foundation staff: every password symbol must be escaped by prefixing it with character ‘\’, before setting it as Travis environment variable.
-
-#### Branch specific build commands
-Travis CI does not provide a syntax to specify branch-specific build commands; however, it is possible to use the following bash syntax (applicable to most CI environments) to workaround it; in this example, the Maven build will use the `sonar` profile only if the current branch is master.
-```
-script:
-- "[[ $TRAVIS_BRANCH =~ master ]] && mvn clean deploy -Pintegration-testing,sonar --settings settings.xml"
-- "[[ $TRAVIS_BRANCH =~ dev ]] && mvn clean deploy -Pintegration-testing --settings settings.xml"
-```
-
-## Azure Pipelines
-
-FINOS can provide projects with Azure Pipelines integration on [https://dev.azure.com/finosfoundation](https://dev.azure.com/finosfoundation).
-
-You can follow docs on the [Microsoft docs page](https://docs.microsoft.com/en-us/azure/devops/pipelines/create-first-pipeline)
-
-## MyGet
-[Myget](https://myget.org/) is a friction-free continuous integration & delivery for your nuget, npm, bower and vsix packages; the Foundation provides package repositories, which allow:
-
-1. **Pre-release build and publishing**, using build environments that are equipped with .NET Framework and Visual Studio (headless); it also features source code tagging and version updates on source code based on incremental build number, to fully automate the package publishing pipeline
-2. **Sync with NuGet**, that can be either manual (promoting pre-releases to releases using MyGet web interface) or automatic (a committer must create a personal account on MyGet and request access from the Foundation in order to be able to push packages)
-
-In order to request a project to be integrated with MyGet, a Project lead can sign up to MyGet and email [help@finos.org](mailto:help@finos.org) the following info:
-1. Project coordinates - GitHub project url and other useful info
-2. MyGet username
-3. CSProj and CS files - Where project descriptors are located
-4. Packages - A list of the packages that need to be published; by default all packages are taken into account
-5. Publishing strategy to NuGet - Whether to enable automatic publishing based on source code branching or rely on manual package pushing using the MyGet interface; if the latter, a MyGet personal account username must be provided
-
-An example of project building with MyGet is the Symphony [RestApiClient project](https://github.com/symphonyoss/RestApiClient), which is also published on the [FINOS MyGet repository](https://www.myget.org/feed/ssf-restapiclient/package/nuget/SymphonyOSS.RestApiClient) and [NuGet](https://www.nuget.org/packages/SymphonyOSS.RestApiClient/).
-
-Badges can be added at the top of the project's root-level `README.md` file, using the following Markdown syntax:
-
-- Build status: 
-```
-[![MyGet Build Status](https://www.myget.org/BuildSource/Badge/<feed name>?identifier=<guid>)](https://www.myget.org/feed/<feed name>/package/nuget/<package name>)
-```
-- Latest Pre-Release package published: 
-```
-[![MyGet Pre Release](https://img.shields.io/myget/<feed name>/v/<package name>.svg)](https://www.myget.org/feed/<feed name>/package/nuget/<package name>)
-```
+[OpenSSF Scorecard](/docs/development-infrastructure/code-validation/intro#openssf-scorecard) checks several of these practices automatically, including token permissions and pinned dependencies.
 
 ## Release and deployment
 
-### Continuous (artifact) deployment in Java
-When using Java, Travis CI can be easily configured to publish new snapshot artifacts on commit; to enable this feature, a project committer can follow these simple steps:
-
-1. Follow the Java Snapshot deployment configuration ; as a result, you should have username/password credentials (mentioned below as `CI_DEPLOY_USERNAME` and `CI_DEPLOY_PASSWORD`) to access issues.sonatype.org
-2. Email [help@finos.org](mailto:help@finos.org) to request permission to deploy artifacts on Maven remote repositories; this action is not required if the developer has already been granted access previously
-3. Commit a `settings.xml` file in the project root folder
-4. Define `CI_DEPLOY_USERNAME` and `CI_DEPLOY_PASSWORD` variables with Travis CI; make sure that they're encrypted and hidden during the build process; the credentials to use are the ones defined on step 1; if you don't want to share your username/password credentials, you can request and use Nexus tokens
-5. Change the `mvn` build command to
-  a. Invoke the `deploy` goal
-  b. Append `--settings settings.xml` at the end of the build command
-
-[This tutorial](https://coderwall.com/p/9b_lfq/deploying-maven-artifacts-from-travis) walks through the mentioned steps, with more details and configuration options.
-
-#### settings.xml sample
-```
-<settings xmlns="https://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
-  <servers>
-    <server>
-      <id>ossrh</id>
-      <username>${env.CI_DEPLOY_USERNAME}</username>
-      <password>${env.CI_DEPLOY_PASSWORD}</password>
-    </server>
-  </servers>
-</settings>
-```
-
-### Continuous release in Python
-Travis CI can be configured to use [python-semantic-release](https://python-semantic-release.readthedocs.io/en/latest/), a package that simplifies and automates versioning for python projects; a project lead can email [help@finos.org](mailto:help@finos.org) to request Foundation staff to apply the proper Travis CI project settings; packages will be published on behalf of the FINOS pypi user.
-
-### Continuous release in NodeJS
-Travis CI can easily publish packages to npm using [semantic-release](https://github.com/semantic-release), which delegates release operations to your CI environment and allows you to control versioning [using commits (commitizen)](https://www.npmjs.com/package/commitizen); as a result, npm packages will be continuously released on each code repository change.
-
-[Follow our instructions](javascript) on how to register a package and user in the Foundation npm organisation.
+Release and publishing steps depend on the language and package registry. See the page for your ecosystem:
+- [Java](/docs/development-infrastructure/continuous-integration/java) (Maven Central)
+- [JavaScript](/docs/development-infrastructure/continuous-integration/javascript) (npm), including how to publish under the FINOS npm organisation
+- [Python](/docs/development-infrastructure/continuous-integration/python) (PyPI)
+- [C#](/docs/development-infrastructure/continuous-integration/csharp) (NuGet)
+- [Docker](/docs/development-infrastructure/continuous-integration/docker) (container images)

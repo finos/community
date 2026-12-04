@@ -86,10 +86,9 @@ This file is specific to GitProxy, but it showcases elements that are good to ha
 This file should be created in your `.github/workflows` directory to automate the build and publish process. In this file, we can detail *when* and *how* we want to publish to Docker Hub, for example:
 
 - Publish a `my-project:main` tag every time something gets pushed to `main`
-- Publish a `my-project:latest` tag whenever a new version of our software is published
-- Publish a `my-project:X.Y` tag when publishing a specific version of our software
+- Publish a tag named after the release, for example `my-project:v1.2.3`, plus `my-project:latest`, whenever a new version of our software is published
 
-Here's an example of a [`docker-publish.yml` workflow from GitProxy](https://github.com/finos/git-proxy/blob/main/.github/workflows/docker-publish.yml):
+Here's an example based on the [`docker-publish.yml` workflow from GitProxy](https://github.com/finos/git-proxy/blob/main/.github/workflows/docker-publish.yml):
 
 ```yml
 name: Build and Publish Docker Image
@@ -100,42 +99,50 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   docker-build-publish:
     name: Build and Publish Docker Image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@4d04d5d9486b7bd6fa91e7baf45bbb4f8b9deedd # v4
-
       - name: Checkout Repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to Docker Hub
         if: github.repository_owner == 'finos'
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: finos
           password: ${{ secrets.DOCKER_PASSWORD }}
 
-      - name: Set Docker Image Tag
-        id: tags
-        run: |
-          if [ "${{ github.event_name }}" = "release" ]; then
-            echo "tags=${{ github.repository }}:${{ github.ref_name }},${{ github.repository }}:latest" >> $GITHUB_OUTPUT
-          else
-            echo "tags=${{ github.repository }}:main" >> $GITHUB_OUTPUT
-          fi
+      - name: Set Docker Image Tags
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ github.repository }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
 
       - name: Build and Publish Docker Image
         if: github.repository_owner == 'finos'
-        uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: Dockerfile
           push: true
-          tags: ${{ steps.tags.outputs.tags }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           provenance: true
 ```
 
@@ -149,41 +156,48 @@ on:
     types: [published] # Run when publishing a release (via GitHub)
 ```
 
-Note that the following section requires a `DOCKER_PASSWORD` repository secret to log into the `finos` Docker Hub account. Please contact [help@finos.org](mailto:help@finos.org) to set it up:
+The `permissions:` block gives the workflow's `GITHUB_TOKEN` read-only access to the repository, which is all this workflow needs. Without it, the token gets the repository or organization default, which can be read-write. See [Using the `GITHUB_TOKEN`](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token).
+
+Each action is pinned to a full commit SHA, with its full version in a comment. Use Dependabot to keep these pins up to date; see the [hardening checklist](/docs/development-infrastructure/continuous-integration/intro#hardening-checklist).
+
+Note that the following section requires a `DOCKER_PASSWORD` repository secret to log into the `finos` Docker Hub account. Despite its name, the secret holds a Docker Hub [access token](https://docs.docker.com/security/access-tokens/), not the account password. Please contact [help@finos.org](mailto:help@finos.org) to set it up:
 
 ```yml
       - name: Log in to Docker Hub
         if: github.repository_owner == 'finos' # Only allow workflow to run from upstream repository
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: finos
           password: ${{ secrets.DOCKER_PASSWORD }}
 ```
 
-The following bit tags the image depending on whether the workflow got triggered on release or a regular push. Then, it automatically sets the tag name to the repository name and appends `:latest`, `:main` or `:X.Y` depending on what triggered the flow:
+The following step uses [`docker/metadata-action`](https://docs.docker.com/build/ci/github-actions/manage-tags-labels/) to work out the image tags from what triggered the workflow. A push to `main` produces the `main` tag. A release produces a tag named after the release tag (for example `v1.2.3`), and `latest`:
 
 ```yml
-      - name: Set Docker Image Tag
-        id: tags
-        run: |
-          if [ "${{ github.event_name }}" = "release" ]; then
-            echo "tags=${{ github.repository }}:${{ github.ref_name }},${{ github.repository }}:latest" >> $GITHUB_OUTPUT
-          else
-            echo "tags=${{ github.repository }}:main" >> $GITHUB_OUTPUT
-          fi
+      - name: Set Docker Image Tags
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ github.repository }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
 ```
 
-Finally, the image gets published to Docker Hub using the tags determined earlier. The `provenance: true` flag includes a [provenance attestation](https://docs.docker.com/build/metadata/attestations/slsa-provenance/), often used for security and auditing purposes: 
+The action also lowercases the image name. This matters because Docker image names must be lowercase, while `github.repository` keeps the repository's own capitalization (for example `finos/FDC3`). If you compute tags in a `run:` script instead, pass values such as `${{ github.ref_name }}` to the script through `env:` rather than writing them inline, as recommended in GitHub's [secure use reference](https://docs.github.com/en/actions/reference/security/secure-use).
+
+Finally, the image gets published to Docker Hub using the tags determined earlier. The `provenance: true` flag includes a [provenance attestation](https://docs.docker.com/build/metadata/attestations/slsa-provenance/), often used for security and auditing purposes. You can also add `sbom: true` to attach an [SBOM attestation](https://docs.docker.com/build/metadata/attestations/sbom/) that lists the packages in the image:
 
 ```yml
       - name: Build and Publish Docker Image
         if: github.repository_owner == 'finos'
-        uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           file: Dockerfile
           push: true
-          tags: ${{ steps.tags.outputs.tags }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
           provenance: true
 ```
 
@@ -198,3 +212,121 @@ Here's an [example `docker-compose.yml` from GitProxy](https://github.com/finos/
 If everything is working as expected, you should find your published image in the [Docker Hub FINOS profile](https://hub.docker.com/r/finos/) after successfully running the `docker-publish.yml` workflow.
 
 If it doesn't show up, there was likely an error in the workflow itself, or during the `Dockerfile` build process. For more details on why the flow failed, check out the **Actions** tab on your repository and look for the **Build and Publish Docker Image** action to see the workflow execution output along with the reason for failure. You may also want to verify that the `Dockerfile` build works locally before running it in your project's CI pipeline.
+
+## Publishing to GitHub Container Registry
+
+Instead of Docker Hub, you can publish images to the [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) (GHCR), under `ghcr.io/finos/<repository>`. The workflow logs in with its own `GITHUB_TOKEN`, so no Docker Hub secret is needed. The job that pushes the image needs `packages: write`:
+
+```yml
+jobs:
+  docker-build-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      # ... checkout and Buildx steps as above ...
+
+      - name: Set the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV" # lowercase owner/repository
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set Docker Image Tags
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=tag
+
+      - name: Build and Publish Docker Image
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: true
+          sbom: true
+```
+
+[5-spot](https://github.com/finos/5-spot/blob/main/.github/workflows/build.yaml) is a FINOS project that publishes to GHCR this way. It keeps the workflow-level `permissions:` read-only and grants `packages: write` only to the jobs that push.
+
+## Attestations
+
+[Artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) let users check that an image was built by your workflow, from your repository. Add [`actions/attest-build-provenance`](https://github.com/actions/attest-build-provenance) after the build step of the GHCR example above, and grant the job `id-token: write` and `attestations: write` in addition to `packages: write`:
+
+```yml
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+
+    steps:
+      # ... steps from the GHCR example above ...
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+```
+
+Users can then verify the image with the GitHub CLI, for example `gh attestation verify oci://ghcr.io/finos/<repository>:<tag> --owner finos`. 5-spot's `attest` job ([build.yaml](https://github.com/finos/5-spot/blob/main/.github/workflows/build.yaml)) uses this action, together with `sbom: true` on the build.
+
+## Signing images
+
+You can also sign the image with [cosign](https://docs.sigstore.dev/cosign/signing/signing_with_containers/). In keyless mode, cosign uses the workflow's OIDC token to get a short-lived signing certificate, so there is no signing key to store as a secret. The job needs `id-token: write`. Install cosign with [`sigstore/cosign-installer`](https://github.com/sigstore/cosign-installer), then sign by digest, so the signature covers exactly the image that was pushed:
+
+```yml
+      - name: Install cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign the image
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "${IMAGE}@${DIGEST}"
+```
+
+Users verify the signature against the workflow identity, for example:
+
+```bash
+cosign verify ghcr.io/finos/<repository>:<tag> \
+  --certificate-identity-regexp '^https://github.com/finos/<repository>/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+5-spot's `docker` job ([build.yaml](https://github.com/finos/5-spot/blob/main/.github/workflows/build.yaml)) signs its images this way on pushes to `main` and on releases, and skips signing for pull requests.
+
+## Helm charts
+
+Helm charts can be published as OCI artifacts to GHCR, next to the images they deploy; see the Helm documentation on [registries](https://helm.sh/docs/topics/registries/). [open-resource-broker](https://github.com/finos/open-resource-broker/blob/main/.github/workflows/helm-chart-publish.yml) does this when a release is published. The job needs `packages: write`, logs in with the `GITHUB_TOKEN`, and pushes the packaged chart:
+
+```yml
+      - name: Install Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+
+      - name: Package the chart
+        run: helm package path/to/chart --destination "$RUNNER_TEMP/chart"
+
+      - name: Log in to GitHub Container Registry
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$REGISTRY_TOKEN" | helm registry login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Push the chart
+        run: helm push "$RUNNER_TEMP"/chart/*.tgz "oci://ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/charts"
+```
