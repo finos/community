@@ -55,3 +55,10 @@
   to = "/docs/governance/project-lifecycle"
   status = 301
   force = true
+
+# The OpenShift continuous delivery page was removed; FINOS no longer offers the OpenShift instance.
+[[redirects]]
+  from = "/docs/development-infrastructure/continuous-delivery"
+  to = "/docs/development-infrastructure/continuous-integration/intro"
+  status = 301
+  force = true

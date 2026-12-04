@@ -85,8 +85,6 @@ module.exports = {
               "development-infrastructure/continuous-integration/javascript",
               "development-infrastructure/continuous-integration/python",
               "development-infrastructure/continuous-integration/docker",
-              "development-infrastructure/continuous-delivery"
-
             ]
           },
           {
