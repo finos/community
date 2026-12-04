@@ -1,14 +1,14 @@
 ---
 id: intro
 title: Continuous Integration
-description: "Continuous integration for FINOS on GitHub: ODP, automated builds, tests, and quality checks that keep open finance codebases reliable in every language."
+description: "Continuous integration for FINOS on GitHub: GitHub Actions, automated builds, tests, and quality checks that keep open finance codebases reliable in every language."
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 Continuous Integration (CI) runs validation automatically at commit and merge time, helping teams detect problems earlier. CI setup is language- and ecosystem-specific (see `Release and deployment` below).
 
-The Open Developer Platform helps FINOS projects adopt CI tools and services, including options provided by vendors that support the FINOS community, like GitHub and RedHat.
+FINOS projects use GitHub Actions for continuous integration.
 
 The sections below cover CI engines used across FINOS projects. While many projects historically used Travis CI, most have moved toward GitHub Actions since [its release in 2019](https://github.blog/2019-08-08-github-actions-now-supports-ci-cd/).
 
@@ -17,8 +17,7 @@ GitHub gives the ability to create, reuse and share actions, which can be easily
 
 Actions can be only defined at repository level, creating a `YAML` file in the `.github/workflows` folder. The `Actions` tab available in `github.com` web UI will list the actions defined and show the execution logs.
 
-The Open Developer Platform uses GitHub Actions for the following use cases:
-- <a href={useBaseUrl('docs/development-infrastructure/project-documentation')}>Building and publishing Project websites</a>
+FINOS project websites are deployed via Netlify; see <a href={useBaseUrl('docs/development-infrastructure/project-documentation')}>Project Documentation</a>.
 
 To learn how to use GitHub Actions, start reading [https://help.github.com/en/actions](https://help.github.com/en/actions).
 When it's time to start writing your first `.yml` file, we found extremely helpful the following resources:
