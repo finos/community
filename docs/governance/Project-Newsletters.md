@@ -10,18 +10,18 @@ FINOS project newsletters are public.
 
 A project newsletter is not a mailing list. See [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) and the [Mailing Lists FAQ](https://app.lfx.dev/docs/mailing-lists/faq) for the difference. For project discussion, use a [project mailing list](/docs/collaboration-infrastructure#mailing-lists).
 
-A project newsletter is also not the foundation-wide [FINOS Newsletter](https://www.finos.org/newsletter), which is run by FINOS marketing. To feature your project there, see the [FINOS Maintainer Cheatsheet](/docs/finos-maintainers-cheatsheet).
+A project newsletter is also not the foundation-wide [FINOS Newsletter](https://www.finos.org/newsletter), which is run by FINOS marketing. To feature your project there reach out to marketing@finos.org.
 
 ## Request access
 
-To send newsletters, email [help@finos.org](mailto:help@finos.org) and ask for Manage access to your FINOS project in LFX. Include:
+If you do not see **Newsletters** for your project, email [help@finos.org](mailto:help@finos.org) and ask for Manage access to your FINOS project in LFX. Include:
 
 * Your name and the email address on your [Linux Foundation ID](https://docs.linuxfoundation.org/lfx/sso/create-an-account)
 * The FINOS project for which you want to send newsletters
 
 You need a Linux Foundation ID (LF ID) to sign in at [app.lfx.dev](https://app.lfx.dev/).
 
-If you do not see **Newsletters** for your project, email [help@finos.org](mailto:help@finos.org). For what Manage access allows, see [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) and [Permissions](https://app.lfx.dev/docs/permissions) in the LFX documentation.
+For what Manage access allows, see [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) and [Permissions](https://app.lfx.dev/docs/permissions) in the LFX documentation.
 
 ## Newsletter group settings
 
