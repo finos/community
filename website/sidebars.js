@@ -79,7 +79,6 @@ module.exports = {
             label: 'CI/CD',
             items: [
               "development-infrastructure/continuous-integration/intro",
-              "development-infrastructure/continuous-integration/clojure",
               "development-infrastructure/continuous-integration/csharp",
               "development-infrastructure/continuous-integration/java",
               "development-infrastructure/continuous-integration/javascript",

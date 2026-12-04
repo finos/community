@@ -4,6 +4,13 @@
 [build.environment]
    NODE_VERSION = "20"
 
+# The Clojure CI page was folded into the Java page.
+[[redirects]]
+  from = "/docs/development-infrastructure/continuous-integration/clojure"
+  to = "/docs/development-infrastructure/continuous-integration/java"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/docs/governance/software-projects/stages/active"
   to = "/docs/governance/lifecycle-stages/graduated"
