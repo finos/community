@@ -80,9 +80,11 @@ module.exports = {
             items: [
               "development-infrastructure/continuous-integration/intro",
               "development-infrastructure/continuous-integration/csharp",
+              "development-infrastructure/continuous-integration/go",
               "development-infrastructure/continuous-integration/java",
               "development-infrastructure/continuous-integration/javascript",
               "development-infrastructure/continuous-integration/python",
+              "development-infrastructure/continuous-integration/rust",
               "development-infrastructure/continuous-integration/docker",
             ]
           },
