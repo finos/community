@@ -66,6 +66,6 @@
 # The OpenShift continuous delivery page was removed; FINOS no longer offers the OpenShift instance.
 [[redirects]]
   from = "/docs/development-infrastructure/continuous-delivery"
-  to = "/docs/development-infrastructure/continuous-integration/intro"
+  to = "/docs/development-infrastructure/deploying-from-actions"
   status = 301
   force = true

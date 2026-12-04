@@ -86,6 +86,7 @@ module.exports = {
               "development-infrastructure/continuous-integration/python",
               "development-infrastructure/continuous-integration/rust",
               "development-infrastructure/continuous-integration/docker",
+              "development-infrastructure/deploying-from-actions",
             ]
           },
           {
