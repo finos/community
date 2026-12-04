@@ -10,7 +10,7 @@ description: "Python CI for FINOS: pip, poetry, tox, and GitHub Actions to test 
 Python packages can be easily installed using [pip](https://pip.pypa.io/). To publish a package from GitHub Actions, use PyPI [Trusted Publishing](https://docs.pypi.org/trusted-publishers/): PyPI accepts a short-lived OpenID Connect (OIDC) token from the workflow, so no PyPI API token needs to be stored as a secret.
 
 To set it up:
-1. On PyPI, [add a trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) for your project, naming the GitHub repository, the workflow file and, optionally, a GitHub environment such as `pypi`.
+1. Email [help@finos.org](mailto:help@finos.org) to add the [trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/). FINOS owns the PyPI accounts for FINOS projects, so FINOS sets it up. Include the PyPI project name, the GitHub repository (for example `finos/<repository>`), the workflow file name and, if you use one, the GitHub environment name (for example `pypi`).
 2. Build the distributions (for example with `python -m build`) in an earlier job or step.
 3. Upload them with [`pypa/gh-action-pypi-publish`](https://github.com/pypa/gh-action-pypi-publish), in a job that has `permissions: id-token: write`.
 

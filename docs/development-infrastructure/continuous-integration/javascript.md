@@ -10,11 +10,9 @@ In the last decade, Javascript (JS) has been increasingly used for backend softw
 Node.js is a Javascript runtime for running JS code; the `node` command line is [easy to install](https://nodejs.org/en/download/) and provides a rich [set of options](https://nodejs.org/api/cli.html) to manage the entire project lifecycle.
 
 ## Publishing on npm
-[npm](https://docs.npmjs.com/) is the Node.js package manager, enabling developers to fetch and publish Node.js packages; project teams can use their own npm credentials to publish packages (locally or via CI), or ask [help@finos.org](mailto:help@finos.org) to support setting up the release process.
+[npm](https://docs.npmjs.com/) is the Node.js package manager, enabling developers to fetch and publish Node.js packages. FINOS packages are published only through the FINOS npm account, not from personal accounts: ask [help@finos.org](mailto:help@finos.org) to set up the release process, using [trusted publishing](#trusted-publishing) from GitHub Actions.
 
-To date, the Foundation has provisioned:
-1. The [FINOS npm organisation](https://www.npmjs.com/org/finos), that is used as a directory of all npm packages that are released from a FINOS hosted project or working group.
-2. A FINOS Admin user, which can be used to publish NPM packages to NPMJS, if a Project Lead is unable to create a personal account to do so
+The [FINOS npm organisation](https://www.npmjs.com/org/finos) is the directory of all npm packages released from a FINOS hosted project or working group.
 
 ### Using package scoping
 All npm packages released under the FINOS npm organisation should define the @finos scope, in order to point to the npm organisation; if you're not familiar, [read more about scoped packages](https://docs.npmjs.com/cli/v12/using-npm/scope).
@@ -25,7 +23,7 @@ There are some situations where it is not possible to specify the scope of a pac
 npm supports [trusted publishing](https://docs.npmjs.com/trusted-publishers/) from GitHub Actions: npm accepts a short-lived OpenID Connect (OIDC) token from the workflow, so no long-lived `NPM_TOKEN` needs to be stored as a secret. For packages published this way from a public repository, npm also generates [provenance](https://docs.npmjs.com/generating-provenance-statements) automatically.
 
 To set it up:
-1. On npmjs.com, open the package settings and add a trusted publisher for your GitHub repository and the workflow file that publishes it.
+1. Email [help@finos.org](mailto:help@finos.org) to add the trusted publisher. FINOS owns the npm accounts for FINOS packages, so FINOS sets it up. Include the package name, the GitHub repository (for example `finos/<repository>`), the workflow file name (for example `publish.yml`) and, if you use one, the GitHub environment name.
 2. Grant `id-token: write` to the job that runs `npm publish`.
 3. Use npm CLI 11.5.1 or later and Node.js 22.14.0 or later, as npm's trusted publishing documentation requires. If the npm bundled with your Node.js version is older, upgrade npm in the workflow before publishing, as cucumber-testing-steps does.
 
@@ -113,6 +111,6 @@ Release configurations can also be [shared across npm projects](https://semantic
 Semantic release allows [additional configurations](https://semantic-release.gitbook.io/semantic-release/usage/plugins) to customise the release flow.
 
 ## VS Code extensions
-VS Code extensions are packaged and published with [`@vscode/vsce`](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). Publishing to the Visual Studio Marketplace needs a personal access token, stored as a repository secret.
+VS Code extensions are packaged and published with [`@vscode/vsce`](https://code.visualstudio.com/api/working-with-extensions/publishing-extension). FINOS extensions are published to the Visual Studio Marketplace only through the FINOS publisher account, not personal publishers. Publishing needs an access token for that publisher: ask [help@finos.org](mailto:help@finos.org) to set it up, and store the token as a repository secret.
 
 For example, the [architecture-as-code](https://github.com/finos/architecture-as-code/blob/main/.github/workflows/automated-release-vscode.yml) VS Code extension workflow packages the extension with `npx @vscode/vsce package` and publishes it with `npx @vscode/vsce publish`, using a `VSCE_PAT` secret that is passed only to the publish step.
