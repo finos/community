@@ -1,12 +1,12 @@
 ---
 id: project-newsletters
 title: Project Newsletters
-description: "How FINOS projects send public newsletters from LFX Self Serve: what the channel is, how to request access, required group settings, and content guidelines."
+description: "How FINOS projects send newsletters from LFX Self Serve: what the channel is, how to request access, required group settings, content guidelines, and a policy footer."
 ---
 
 FINOS projects can send a project newsletter from [LFX Self Serve](https://app.lfx.dev/). How to use the product is in the LFX documentation linked below; this page covers FINOS access, required settings, and content guidelines.
 
-FINOS project newsletters are public.
+FINOS project newsletter groups are open: anyone can subscribe. Only subscribers receive and can read a newsletter, because LFX does not publish a public archive.
 
 A project newsletter is not a mailing list. See [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) and the [Mailing Lists FAQ](https://app.lfx.dev/docs/mailing-lists/faq) for the difference. For project discussion, use a [project mailing list](/docs/collaboration-infrastructure#mailing-lists).
 
@@ -25,14 +25,12 @@ For what Manage access allows, see [Newsletters](https://app.lfx.dev/docs/mailin
 
 ## Newsletter group settings
 
-Create a Newsletter group for your project by following [Create a group](https://app.lfx.dev/docs/committees/create-committee) and [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters). In the **Settings** step, FINOS requires these settings so the newsletter is public:
+Create a Newsletter group for your project by following [Create a group](https://app.lfx.dev/docs/committees/create-committee) and [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters). In the **Settings** step, FINOS requires these settings so that anyone can subscribe:
 
 | Setting | FINOS value |
 |:---|:---|
 | **Member Profile Visibility** | Hidden |
-| **Join Mode** | Open (anyone can join) |
-| **Chat Channel** | Optional |
-| **Repository/Website** | Optional |
+| **How Can People Join the Group?** | Open — anyone can join |
 | **Business Email Required** | Off |
 | **Enable Voting** | Off |
 | **Enable Audit** | On |
@@ -58,7 +56,20 @@ Follow these guidelines when you send a FINOS project newsletter.
 * **Antitrust.** Project newsletters are Foundation-related communications. The Linux Foundation [Antitrust Policy](https://www.linuxfoundation.org/legal/antitrust-policy) applies to all FINOS collaborative projects (see [Foundation Governance](/docs/governance/#policies)). The [FINOS Antitrust Policy](https://www.finos.org/hubfs/FINOS/governance/FINOS%20Antitrust%20Policy%202018-04-24.pdf) also applies to mailing list discussions and other Foundation-related activities.
 * **Trademarks.** Any use of FINOS or project names and logos must be accurate and not misleading. Follow the [Trademark Guidelines](/governance-docs/Trademark-Guidelines.pdf) and the [Project Branding Guidelines](/docs/governance/project-branding-guidelines). For questions about mark use, email legal@finos.org.
 * **Code of Conduct.** The [Community Code of Conduct](/docs/governance/code-of-conduct) applies. See also [Email Best Practices](/docs/collaboration-infrastructure#email-best-practices).
-* **Opt-out and privacy.** LFX describes the Opt-out tab and unsubscribe behaviour in [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters). The Linux Foundation [Privacy Policy](https://www.linuxfoundation.org/legal/privacy-policy) applies.
+* **Opt-out and privacy.** The **Opt-out** tab in Newsletters lists people who have unsubscribed; see [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters). The Linux Foundation [Privacy Policy](https://www.linuxfoundation.org/legal/privacy-policy) applies.
+
+## Policy footer
+
+We recommend ending each project newsletter with this footer. LFX newsletters do not support Markdown, so paste it as plain text and replace `{PROJECT_NAME}`:
+
+```text
+{PROJECT_NAME} is a project of FINOS, the Fintech Open Source Foundation.
+
+Antitrust Policy: https://www.linuxfoundation.org/legal/antitrust-policy
+Trademark Guidelines: https://community.finos.org/governance-docs/Trademark-Guidelines.pdf
+Code of Conduct: https://community.finos.org/docs/governance/code-of-conduct
+Privacy Policy: https://www.linuxfoundation.org/legal/privacy-policy
+```
 
 ## Questions
 
