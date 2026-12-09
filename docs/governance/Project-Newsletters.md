@@ -14,14 +14,7 @@ A project newsletter is also not the foundation-wide [FINOS Newsletter](https://
 
 ## Request access
 
-If you do not see **Newsletters** for your project, email [help@finos.org](mailto:help@finos.org) and ask for Manage access to your FINOS project in LFX. Include:
-
-* Your name and the email address on your [Linux Foundation ID](https://docs.linuxfoundation.org/lfx/sso/create-an-account)
-* The FINOS project for which you want to send newsletters
-
-You need a Linux Foundation ID (LF ID) to sign in at [app.lfx.dev](https://app.lfx.dev/).
-
-For what Manage access allows, see [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) and [Permissions](https://app.lfx.dev/docs/permissions) in the LFX documentation.
+Sending newsletters needs **Manage** access to your project in the LFX app. If you do not see **Newsletters** for your project, see [Get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access).
 
 ## Newsletter group settings
 
