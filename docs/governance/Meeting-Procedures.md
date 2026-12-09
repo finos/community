@@ -1,7 +1,7 @@
 ---
 id: meeting-procedures
 title: Project Meetings
-description: "How FINOS projects run meetings: LFX Self Serve scheduling, agendas, minutes, the public community calendar, and host best practices."
+description: "How FINOS projects run meetings: scheduling in the LFX app, agendas, minutes, the public community calendar, and host best practices."
 ---
 
 :::caution
@@ -12,9 +12,9 @@ To ensure FINOS meetings are conducted in a manner that is fair and respectful t
 
 This document describes requirements and recommendations for holding meetings of FINOS projects (including SIGs, working groups, and other bodies). Note that individual projects may have their own meeting requirements, in which case those should be followed except where they conflict with any FINOS policy.
 
-## Self-serve meetings in LFX
+## Meetings in the LFX app
 
-FINOS project meetings are scheduled in [LFX Self Serve](https://app.lfx.dev/). Once you have access, you can schedule, update, and cancel your project's Zoom meetings there. How to use the product is in the LFX documentation linked below; this page covers FINOS access, policy, and hosting expectations.
+FINOS project meetings are scheduled in the [LFX app](https://app.lfx.dev/). Once you have access, you can schedule, update, and cancel your project's Zoom meetings there. How to use the product is in the LFX documentation linked below; this page covers FINOS access, policy, and hosting expectations.
 
 ### Request access
 
