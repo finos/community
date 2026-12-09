@@ -201,6 +201,60 @@ For example the following configuration will trigger a preview only when it dete
 ```
 See [this netlify.toml](https://github.com/finos/FDC3/blob/main/netlify.toml).
 
+### GitHub Pages
+
+Some FINOS projects publish their website to GitHub Pages instead, with a [custom GitHub Actions workflow](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). In the repository settings, under **Pages**, set the source to **GitHub Actions**. The workflow then builds the site, uploads it with `actions/upload-pages-artifact`, and deploys it with `actions/deploy-pages`. The deploy job needs `pages: write` and `id-token: write`, and runs in the `github-pages` environment.
+
+For example, for a Docusaurus site in a `website/` folder:
+
+```yml
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: website
+      - run: npm run build
+        working-directory: website
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: website/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+```
+
+Without a custom domain, the site is served under `https://finos.github.io/<repository>/`, so set Docusaurus's `baseUrl` to `/<repository>/`. FINOS examples include [traderX](https://github.com/finos/traderX/blob/main/.github/workflows/deploy-docusaurus-pages.yml) (Docusaurus) and [morphir-python](https://github.com/finos/morphir-python/blob/main/.github/workflows/site-publish.yml). For a custom subdomain, see [Custom Domain Setup](#custom-domain-setup) above.
+
 ## Context7
 
 [Context7](https://context7.com) brings a FINOS project's up-to-date docs into AI coding agents.

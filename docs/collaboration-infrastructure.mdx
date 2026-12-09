@@ -49,10 +49,10 @@ Below is a recap of who can do what.
 | | | Consume any artifact produced by a Project |
 | | | Access FINOS issue boards |
 | Any GitHub user | Read | Fork repository |
-| | | Submit a code change via Pull Request (flagged by <a href={useBaseUrl('/docs/governance/Software-Projects/easycla')}>EasyCLA</a>)
+| | | Submit a code change via Pull Request (DCO sign-off checked by <a href={useBaseUrl('/docs/governance/Software-Projects/dco')}>DCO2</a> by default, or flagged by <a href={useBaseUrl('/docs/governance/Software-Projects/easycla')}>EasyCLA</a> where the project uses CLA)
 | | | Use GitHub Issues to contribute to the discussion |
-| GitHub user covered by [CLA](/docs/governance/Software-Projects/easycla) | Read | Become a member of the GitHub FINOS Organization |
-| | | Submit a code change via Pull Request (validated by the <a href={useBaseUrl('/docs/governance/Software-Projects/easycla')}>EasyCLA</a>) |
+| GitHub user covered by [DCO](/docs/governance/Software-Projects/dco) sign-off or [CLA](/docs/governance/Software-Projects/easycla) | Read | Become a member of the GitHub FINOS Organization |
+| | | Submit a code change via Pull Request (validated by <a href={useBaseUrl('/docs/governance/Software-Projects/dco')}>DCO2</a> by default, or by <a href={useBaseUrl('/docs/governance/Software-Projects/easycla')}>EasyCLA</a> where the project uses CLA) |
 | FINOS Staff | Triage | Issue/PR Triage |
 | | | Administration tasks |
 | | | Monitoring |
@@ -132,7 +132,7 @@ The release process allows to publish deployable units into a publicly available
 ##### Avoid direct changes to GitHub repositories - use Pull Requests
 Making direct changes to repositories is not recommended, for teams bigger than 1, for few reasons, including:
 
-1. Direct commits are not validated, as they cannot be blocked (ie, if [CLA](/docs/governance/Software-Projects/easycla) is not in place)
+1. Direct commits are not validated, as they cannot be blocked (ie, if a [DCO](/docs/governance/Software-Projects/dco) sign-off or [CLA](/docs/governance/Software-Projects/easycla) is not in place)
 2. Pull Requests allow to have a conversation with the team
 3. Pull Requests tend to have a more thorough validation pipeline
 
@@ -141,10 +141,10 @@ Project teams are required to review contributions from non-committer community 
 
 In addition to the usual code-level checks a project team may choose to perform on contributions (for code quality, roadmap alignment, etc.), it is also critically important that the legal requirements of the Foundation are met.  This involves:
 
-1. Confirming that the person providing the contribution has a Contributor Licensing Agreement in place with the Foundation (though [EasyCLA](/docs/governance/Software-Projects/easycla) will run an automatic scan of all Pull Requests).
+1. Confirming that every commit carries a [DCO](/docs/governance/Software-Projects/dco) sign-off (checked on Pull Requests by DCO2), the FINOS default, or, where the project uses CLA, that the person providing the contribution has a Contributor License Agreement in place with the Foundation (though [EasyCLA](/docs/governance/Software-Projects/easycla) will run an automatic scan of all Pull Requests).
 2. Confirming that their change doesn't introduce new code or dependencies that are incompatible with the Apache Software License.
 
-The Foundation's project infrastructure automatically checks for CLA compliance for pull requests only. Unfortunately it's not currently possible to check for CLA compliance of commits that are directly pushed to a master branch by a committer (this is a GitHub limitation).  For that reason, we strongly recommend that project teams do not add new project team members until they've verified that those contributors have a CLA in place with the Foundation.  In the meantime, you can encourage contributors to fork your project and contribute via pull requests, until such time as you've confirmed their CLA status with the Foundation's legal counsel.
+The Foundation's project infrastructure automatically checks for DCO or CLA compliance for pull requests only. Unfortunately it's not currently possible to check for DCO or CLA compliance of commits that are directly pushed to a master branch by a committer (this is a GitHub limitation).  For that reason, we strongly recommend that project teams do not add new project team members until they've verified that those contributors meet the project's DCO or CLA requirements.  In the meantime, you can encourage contributors to fork your project and contribute via pull requests, until such time as you've confirmed their CLA status with the Foundation's legal counsel.
 
 Confirming that contributions haven't introduced incompatibly licensed code is inherently build tool specific, and so we are unable to provide instructions that cover all possible development setups. Check the list of <a href={useBaseUrl('/docs/development-infrastructure/code-validation/intro')}>code validation tools</a> available to FINOS hosted projects.
 
@@ -237,36 +237,7 @@ All participants in the FINOS Slack are subject to the [LF Antitrust Policy](htt
 It's extremely important that all participants in the FINOS Slack do not participate in any activities that are prohibited under applicable US state, federal or foreign antitrust and competition laws.
 
 ### Voting
-FINOS Governance processes require voting at different levels (and publicly available), including but not limited to:
-
-1. Project Maintainers vote for accepting new members to their teams
-2. Project Maintainers vote to manage releases and other decide on any other decisions
-
-GitHub Issues can provide an easy platform to vehicle this process:
-
-1. The person casting the vote opens a GitHub Issue. The following items must be filled/reviewed, before circulating the issue URL:
-  a. Title and description of the vote; use the [VOTE] prefix in the issue title, to help issue browsing and discoverability
-  b. Add the vote label
-  c. List of users who have the right to a binding vote, typically project maintainers
-2. Everyone can vote the issue, until the vote is open:
-  a. Those with a GitHub account can simply react to the issue (see image to the right)
-  b. Those without a GitHub account can react via email (using any public FINOS list)
-3. The person casting the vote counts reactions and reports the following data in a issue comment:
-  a. Total votes (add links to email web history for each email vote, if any)
-  b. Binding votes (Approve, Deny, Abstained)
-  c. Result
-
-<img alt="vote-reactions" src={useBaseUrl('img/collab/vote-reactions.png')} />
-
-#### Project setup
-A project needs:
-
-1. A Github repository
-2. The `vote` issue label defined
-3. Issue template `.github/ISSUE_TEMPLATE/Vote.md` defined
-
-#### LFX Votes (optional, recommended)
-Projects can also run votes in [LFX Self Serve Votes](https://app.lfx.dev/docs/votes), in addition to GitHub issue votes. Email [help@finos.org](mailto:help@finos.org) for access. Follow the voting procedure in the project's governance.
+FINOS governance requires public votes for decisions such as accepting new maintainers and approving releases. Projects run votes in [LFX Votes](https://app.lfx.dev/docs/votes) or in a GitHub issue, and record every result in a public GitHub issue. See [Project Votes](/docs/governance/project-votes).
 
 ### Meeting Minutes
 
@@ -356,7 +327,7 @@ Enable [CodeQL code scanning](https://docs.github.com/en/code-security/code-scan
 ## Other collaboration use cases
 
 ### Meeting Management
-FINOS project and SIG maintainers schedule their own Zoom meetings in [LFX Self Serve](https://app.lfx.dev/docs/meetings). Email [help@finos.org](mailto:help@finos.org) to be granted LFX access to your project, then follow the [FINOS Meeting Procedures](/docs/governance/meeting-procedures). 
+FINOS project and SIG maintainers schedule their own Zoom meetings in [LFX Self Serve](https://app.lfx.dev/docs/meetings). [Get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access) to your project, then follow the [FINOS Meeting Procedures](/docs/governance/meeting-procedures).
 
 ### Mailing Lists
 Most FINOS mailing lists are LFX mailing lists, which run on [Groups.io](https://lists.finos.org/g/parent/subgroups) and use the `@lists.finos.org` suffix. Some older lists are still Google Groups on `@finos.org`; no new Google Groups are being created. Email, as a lowest common denominator communication channel, is one of the best ways to reach the broadest cross-section of the community as possible.
@@ -368,11 +339,23 @@ To find and join a list, see the [FINOS mailing lists](/docs/journey/engage#mail
 #### Create a mailing list for your project
 Maintainers create and manage their own project mailing lists in [LFX Self Serve](https://app.lfx.dev/). The LFX documentation covers each step:
 
+- [Mailing lists overview](https://app.lfx.dev/docs/mailing-lists), including linking a list to a group so its members are subscribed automatically
 - [Create a mailing list](https://app.lfx.dev/docs/mailing-lists/create-mailing-list)
 - [Mailing list settings](https://app.lfx.dev/docs/mailing-lists/mailing-list-settings) — who can join, post, and read the archive
 - [Manage subscribers](https://app.lfx.dev/docs/mailing-lists/manage-subscribers) and [manage mailing lists](https://app.lfx.dev/docs/mailing-lists/manage-mailing-lists)
+- [Mailing lists FAQ](https://app.lfx.dev/docs/mailing-lists/faq)
 
-If you don't see **Add Mailing List** for your project, email [help@finos.org](mailto:help@finos.org) to get LFX access.
+FINOS mailing lists are public and moderated. In the **Mailing List Settings** step, use these settings:
+
+| Setting | FINOS value |
+|:---|:---|
+| **Audience & Access** | Public |
+| **Posting Permission** | Moderated Discussion, or Announcement for a list where only moderators post |
+| **Visibility** | Public |
+
+Choosing **Subscribers only** for **Visibility** cannot be undone, so do not select it.
+
+If you don't see **Add Mailing List** for your project, [get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access).
 
 LFX [Newsletters](https://app.lfx.dev/docs/mailing-lists/newsletters) are a different tool from mailing lists. For FINOS access and guidelines, see [Project Newsletters](/docs/governance/project-newsletters).
 
