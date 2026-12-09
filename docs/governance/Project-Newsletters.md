@@ -1,10 +1,10 @@
 ---
 id: project-newsletters
 title: Project Newsletters
-description: "How FINOS projects send newsletters from LFX Self Serve: what the channel is, how to request access, required group settings, content guidelines, and a policy footer."
+description: "How FINOS projects send newsletters from the LFX app: what the channel is, how to request access, required group settings, content guidelines, and a policy footer."
 ---
 
-FINOS projects can send a project newsletter from [LFX Self Serve](https://app.lfx.dev/). How to use the product is in the LFX documentation linked below; this page covers FINOS access, required settings, and content guidelines.
+FINOS projects can send a project newsletter from the [LFX app](https://app.lfx.dev/). How to use the product is in the LFX documentation linked below; this page covers FINOS access, required settings, and content guidelines.
 
 FINOS project newsletter groups are open: anyone can subscribe. Only subscribers receive and can read a newsletter, because LFX does not publish a public archive.
 
