@@ -18,12 +18,7 @@ FINOS project meetings are scheduled in [LFX Self Serve](https://app.lfx.dev/). 
 
 ### Request access
 
-LFX project access is not granted automatically. Project maintainers and designated meeting hosts **must** email [help@finos.org](mailto:help@finos.org) and ask to be added to their FINOS project in LFX before they can manage meetings. Include:
-
-* Your name and the email address on your [Linux Foundation ID](https://docs.linuxfoundation.org/lfx/sso/create-an-account)
-* The FINOS project for which you need access to schedule and manage meetings
-
-You need a Linux Foundation ID (LFID) to sign in at [app.lfx.dev](https://app.lfx.dev/). After FINOS staff grant access, open your project and select **Meetings**.
+LFX project access is not granted automatically. Project maintainers and designated meeting hosts **must** [get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access) to their FINOS project before they can manage meetings. Hosts who only run meetings can ask for the **Meeting Coordinator** role. Once you have access, open your project and select **Meetings**.
 
 If you cannot see your project, cannot schedule a meeting, or need help with an existing series, email [help@finos.org](mailto:help@finos.org).
 
@@ -36,13 +31,16 @@ Use these LFX guides for the product itself:
 * [Join a meeting](https://app.lfx.dev/docs/meetings/join-meeting)
 * [Host controls and the host key](https://app.lfx.dev/docs/meetings/host-controls)
 * [Manage meetings](https://app.lfx.dev/docs/meetings/manage-meetings)
+* [Manage participants](https://app.lfx.dev/docs/meetings/manage-participants), including the **Meeting Host** role
+* [Meeting materials](https://app.lfx.dev/docs/meetings/meeting-materials)
+* [Past meetings](https://app.lfx.dev/docs/meetings/past-meetings), where you review and approve the AI meeting summary
 * [Meetings FAQ](https://app.lfx.dev/docs/meetings/faq)
 
 ### Expectations when scheduling a meeting
 
 * Hosts **should** schedule meetings at least 7 days in advance, preferably at a time that works for most participants.
 * Hosts **should** use Zoom via LFX unless all members are able and prefer to use another system.
-* Hosts **should** add at least one backup Meeting Host in LFX so the call can proceed if the primary host is unavailable.
+* Hosts **should** add at least one backup **Meeting Host** in LFX so the call can proceed if the primary host is unavailable. See [Manage participants](https://app.lfx.dev/docs/meetings/manage-participants).
 * Hosts **must not** select the **Board** meeting type unless the meeting is an official FINOS Governing Board meeting.
 * LF recording, transcripts, and AI meeting summaries in LFX may be used when no objections are raised. Do not admit third-party AI meeting bots or scribing services.
 * LFX creates new meetings as **Private** and **Invited guests only** by default. Hosts **must** change these and set the meeting as follows:
@@ -95,11 +93,11 @@ Use these LFX guides for the product itself:
 
 ## Call votes as needed
 
-Hosts **should** call a vote on any agenda item requiring one, according to the voting procedures of the group. [LFX Votes](https://app.lfx.dev/docs/votes) is an optional, recommended tool for running votes; email [help@finos.org](mailto:help@finos.org) for access.
+Hosts **should** call a vote on any agenda item requiring one, according to the voting procedures of the group. See [Project Votes](/docs/governance/project-votes) for running a vote in LFX or GitHub and recording the result.
 
 ## Host the Zoom meeting
 
-Hosts **should** claim the host role after joining so they can manage participants, waiting room, and screen sharing. Get the host key from the meeting card or the meeting's join page in LFX; see [Host controls and the host key](https://app.lfx.dev/docs/meetings/host-controls). The host key is available from 70 minutes before the meeting until 40 minutes after it.
+Hosts **should** claim the host role after joining so they can manage participants, waiting room, and screen sharing. Get the host key from the meeting card or the meeting's join page in LFX; see [Host controls and the host key](https://app.lfx.dev/docs/meetings/host-controls). The host key is available from 70 minutes before the meeting starts until 40 minutes after its scheduled end.
 
 After claiming host, FINOS highly recommends enabling the waiting room and disabling participant screen sharing:
 

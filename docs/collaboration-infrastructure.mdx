@@ -237,36 +237,7 @@ All participants in the FINOS Slack are subject to the [LF Antitrust Policy](htt
 It's extremely important that all participants in the FINOS Slack do not participate in any activities that are prohibited under applicable US state, federal or foreign antitrust and competition laws.
 
 ### Voting
-FINOS Governance processes require voting at different levels (and publicly available), including but not limited to:
-
-1. Project Maintainers vote for accepting new members to their teams
-2. Project Maintainers vote to manage releases and other decide on any other decisions
-
-GitHub Issues can provide an easy platform to vehicle this process:
-
-1. The person casting the vote opens a GitHub Issue. The following items must be filled/reviewed, before circulating the issue URL:
-  a. Title and description of the vote; use the [VOTE] prefix in the issue title, to help issue browsing and discoverability
-  b. Add the vote label
-  c. List of users who have the right to a binding vote, typically project maintainers
-2. Everyone can vote the issue, until the vote is open:
-  a. Those with a GitHub account can simply react to the issue (see image to the right)
-  b. Those without a GitHub account can react via email (using any public FINOS list)
-3. The person casting the vote counts reactions and reports the following data in a issue comment:
-  a. Total votes (add links to email web history for each email vote, if any)
-  b. Binding votes (Approve, Deny, Abstained)
-  c. Result
-
-<img alt="vote-reactions" src={useBaseUrl('img/collab/vote-reactions.png')} />
-
-#### Project setup
-A project needs:
-
-1. A Github repository
-2. The `vote` issue label defined
-3. Issue template `.github/ISSUE_TEMPLATE/Vote.md` defined
-
-#### LFX Votes (optional, recommended)
-Projects can also run votes in [LFX Self Serve Votes](https://app.lfx.dev/docs/votes), in addition to GitHub issue votes. Email [help@finos.org](mailto:help@finos.org) for access. Follow the voting procedure in the project's governance.
+FINOS governance requires public votes for decisions such as accepting new maintainers and approving releases. Projects run votes in [LFX Votes](https://app.lfx.dev/docs/votes) or in a GitHub issue, and record every result in a public GitHub issue. See [Project Votes](/docs/governance/project-votes).
 
 ### Meeting Minutes
 
@@ -356,7 +327,7 @@ Enable [CodeQL code scanning](https://docs.github.com/en/code-security/code-scan
 ## Other collaboration use cases
 
 ### Meeting Management
-FINOS project and SIG maintainers schedule their own Zoom meetings in [LFX Self Serve](https://app.lfx.dev/docs/meetings). Email [help@finos.org](mailto:help@finos.org) to be granted LFX access to your project, then follow the [FINOS Meeting Procedures](/docs/governance/meeting-procedures). 
+FINOS project and SIG maintainers schedule their own Zoom meetings in [LFX Self Serve](https://app.lfx.dev/docs/meetings). [Get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access) to your project, then follow the [FINOS Meeting Procedures](/docs/governance/meeting-procedures).
 
 ### Mailing Lists
 Most FINOS mailing lists are LFX mailing lists, which run on [Groups.io](https://lists.finos.org/g/parent/subgroups) and use the `@lists.finos.org` suffix. Some older lists are still Google Groups on `@finos.org`; no new Google Groups are being created. Email, as a lowest common denominator communication channel, is one of the best ways to reach the broadest cross-section of the community as possible.
@@ -368,11 +339,23 @@ To find and join a list, see the [FINOS mailing lists](/docs/journey/engage#mail
 #### Create a mailing list for your project
 Maintainers create and manage their own project mailing lists in [LFX Self Serve](https://app.lfx.dev/). The LFX documentation covers each step:
 
+- [Mailing lists overview](https://app.lfx.dev/docs/mailing-lists), including linking a list to a group so its members are subscribed automatically
 - [Create a mailing list](https://app.lfx.dev/docs/mailing-lists/create-mailing-list)
 - [Mailing list settings](https://app.lfx.dev/docs/mailing-lists/mailing-list-settings) — who can join, post, and read the archive
 - [Manage subscribers](https://app.lfx.dev/docs/mailing-lists/manage-subscribers) and [manage mailing lists](https://app.lfx.dev/docs/mailing-lists/manage-mailing-lists)
+- [Mailing lists FAQ](https://app.lfx.dev/docs/mailing-lists/faq)
 
-If you don't see **Add Mailing List** for your project, email [help@finos.org](mailto:help@finos.org) to get LFX access.
+FINOS mailing lists are public and moderated. In the **Mailing List Settings** step, use these settings:
+
+| Setting | FINOS value |
+|:---|:---|
+| **Audience & Access** | Public |
+| **Posting Permission** | Moderated Discussion, or Announcement for a list where only moderators post |
+| **Visibility** | Public |
+
+Choosing **Subscribers only** for **Visibility** cannot be undone, so do not select it.
+
+If you don't see **Add Mailing List** for your project, [get LFX access](/docs/finos-maintainers-cheatsheet#get-lfx-access).
 
 #### Email Best Practices
 
