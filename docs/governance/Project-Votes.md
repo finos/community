@@ -1,12 +1,12 @@
 ---
 id: project-votes
 title: Project Votes
-description: "How FINOS projects run and record votes: choosing LFX Self Serve Votes or GitHub issues, voting guidelines, voting group setup, and keeping a public record of every result."
+description: "How FINOS projects run and record votes: choosing LFX Votes or GitHub issues, voting guidelines, voting group setup, and keeping a public record of every result."
 ---
 
 FINOS governance requires some project decisions to be made by vote, for example accepting new maintainers or approving releases. Follow the voting procedure in your project's governance for who has a binding vote, quorum, and the winning threshold. This page covers the tools FINOS supports and how to keep the result public.
 
-Projects can run a vote in [LFX Self Serve](#vote-in-lfx-self-serve) or in a [GitHub issue](#vote-in-a-github-issue). Whichever you use, follow the [voting guidelines](#voting-guidelines) and [record the result in a public GitHub issue](#record-the-result).
+Projects can run a vote in the [LFX app](#vote-in-the-lfx-app) or in a [GitHub issue](#vote-in-a-github-issue). Whichever you use, follow the [voting guidelines](#voting-guidelines) and [record the result in a public GitHub issue](#record-the-result).
 
 ## Choose where to vote
 
@@ -32,7 +32,7 @@ These guidelines apply to votes held outside a meeting. A vote held during a mee
 * Do not change the question or the options after the vote opens. If they need to change, cancel the vote and start a new one.
 * Allow abstentions.
 
-## Vote in LFX Self Serve
+## Vote in the LFX app
 
 [LFX Votes](https://app.lfx.dev/docs/votes) sends ballots and reminders and counts the results. How to use the product is in the LFX documentation linked below; this section covers FINOS access and setup.
 
