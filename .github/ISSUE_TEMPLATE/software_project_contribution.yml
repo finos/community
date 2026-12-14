@@ -138,19 +138,22 @@ body:
         Every maintainer needs an LF ID, so FINOS can give them access to manage project meetings, mailing lists, newsletters and votes in the [LFX app](https://app.lfx.dev/). Before you fill in the table below, ask each maintainer to:
 
         1. **Create an LF ID** if they don't have one: [create an account](https://docs.linuxfoundation.org/lfx/sso/create-an-account).
-        2. **Check their primary email** in [LFX Email settings](https://app.lfx.dev/account/email-settings). FINOS grants access to this address, so list it in the table below.
+        2. **Check their primary email** in [LFX Email settings](https://app.lfx.dev/account/email-settings). LFX access can only be granted by email, so FINOS needs this exact address.
         3. **Link any other email addresses** they use (work, personal, GitHub) in the same page with **Add email address**, and verify each one. This keeps meeting invites, mailing list subscriptions and contributions tied to one account.
+        4. **Send their LF ID username and primary email to [help@finos.org](mailto:help@finos.org)**, with the name of this proposal.
+
+        ⚠️ **Do not post email addresses in this issue.** Issues are public, and GitHub keeps edit history, so an address removed later stays visible.
 
   - type: textarea
     id: maintainers
     attributes:
       label: Maintainer Team
-      description: "Identify the core team and lead maintainers. At least one maintainer must be from a FINOS member org. Every maintainer needs an LF ID; list the primary email from their LFX Email settings (see above)."
+      description: "Identify the core team and lead maintainers, without email addresses. At least one maintainer must be from a FINOS member org. Every maintainer needs an LF ID (see above)."
       value: |
-        | Name | Affiliation | LF ID Primary Email | GitHub Username | LF ID Username |
-        | :--- | :--- | :--- | :--- | :--- |
-        | John Doe | Example LTD | john@example.com | @johnexampleabc | johnexampleabc |
-        | Jane Doe | Example LTD | jane@example.com | @janeexamplexyz | janeexamplexyz |
+        | Name | Affiliation | GitHub Username | LF ID Username |
+        | :--- | :--- | :--- | :--- |
+        | John Doe | Example LTD | @johnexampleabc | johnexampleabc |
+        | Jane Doe | Example LTD | @janeexamplexyz | janeexamplexyz |
 
     validations:
       required: true
@@ -160,7 +163,7 @@ body:
     attributes:
       label: LF ID Confirmation
       options:
-        - label: "Every maintainer listed has an LF ID, and the email listed for them is the primary email in their [LFX Email settings](https://app.lfx.dev/account/email-settings)."
+        - label: "Every maintainer listed has an LF ID and has sent their LF ID username and primary email (from [LFX Email settings](https://app.lfx.dev/account/email-settings)) to help@finos.org, not in this issue."
           required: true
 
   - type: markdown
