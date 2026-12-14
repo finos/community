@@ -131,19 +131,37 @@ body:
     attributes:
       value: "## Team"
 
+  - type: markdown
+    attributes:
+      value: |
+        ### Linux Foundation ID (LF ID) for every maintainer
+        Every maintainer needs an LF ID, so FINOS can give them access to manage project meetings, mailing lists, newsletters and votes in the [LFX app](https://app.lfx.dev/). Before you fill in the table below, ask each maintainer to:
+
+        1. **Create an LF ID** if they don't have one: [create an account](https://docs.linuxfoundation.org/lfx/sso/create-an-account).
+        2. **Check their primary email** in [LFX Email settings](https://app.lfx.dev/account/email-settings). FINOS grants access to this address, so list it in the table below.
+        3. **Link any other email addresses** they use (work, personal, GitHub) in the same page with **Add email address**, and verify each one. This keeps meeting invites, mailing list subscriptions and contributions tied to one account.
+
   - type: textarea
     id: maintainers
     attributes:
       label: Maintainer Team
-      description: "Identify the core team and lead maintainers. At least one maintainer must be from a FINOS member org. Every maintainer should have a Linux Foundation ID (LF ID), so FINOS can give them access to manage project meetings, mailing lists, and votes in LFX Self Serve."
+      description: "Identify the core team and lead maintainers. At least one maintainer must be from a FINOS member org. Every maintainer needs an LF ID; list the primary email from their LFX Email settings (see above)."
       value: |
-        | Name | Affiliation | Email | GitHub Username | LF ID |
+        | Name | Affiliation | LF ID Primary Email | GitHub Username | LF ID Username |
         | :--- | :--- | :--- | :--- | :--- |
         | John Doe | Example LTD | john@example.com | @johnexampleabc | johnexampleabc |
         | Jane Doe | Example LTD | jane@example.com | @janeexamplexyz | janeexamplexyz |
 
     validations:
       required: true
+
+  - type: checkboxes
+    id: lf_id_confirmation
+    attributes:
+      label: LF ID Confirmation
+      options:
+        - label: "Every maintainer listed has an LF ID, and the email listed for them is the primary email in their [LFX Email settings](https://app.lfx.dev/account/email-settings)."
+          required: true
 
   - type: markdown
     attributes:
