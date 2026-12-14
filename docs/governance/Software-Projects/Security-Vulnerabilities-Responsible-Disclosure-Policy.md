@@ -136,8 +136,8 @@ A typical process for handling a new security vulnerability is as follows. Proje
 
 #### Accepting a new vulnerability
 
-1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. This automatically notifies the maintainers and [security@finos.org](mailto:security@finos.org),
-2. The project team sends an e-mail to the original reporter to acknowledge the report
+1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. This automatically notifies the maintainers via GitHub notifications.
+2. The project team acknowledge the report.
 3. The project team investigates the report and either rejects it or accepts it. During triage, maintainers **MUST** review the [CRA escalation criteria](#cra-escalation-responsibilities) and escalate to the LF steward when required.
 4. Optionally, the project team can edit the report if appropriate, and fill in or amend details including the affected/patched versions, severity and [CWE weaknesses](https://cwe.mitre.org/).
 
