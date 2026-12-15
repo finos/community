@@ -67,6 +67,7 @@ module.exports = {
           "governance/collaborative-principles",
           "collaboration-infrastructure",
           "development-infrastructure/project-documentation",
+          "development-infrastructure/algolia-search",
           "finos-contributors-cheatsheet",
           "finos-maintainers-cheatsheet",
         ]
