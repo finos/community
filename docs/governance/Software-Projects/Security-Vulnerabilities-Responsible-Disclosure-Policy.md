@@ -73,47 +73,15 @@ If you would like to share vulnerability information with domain experts (e.g. c
 
 To start leveraging GitHub's native disclosure and remediation process, you must add a `SECURITY.md` file describing the disclosure process.
 
-This is a sample `SECURITY.md` file that you may edit as appropriate and add to your project; just replace `PROJECT_URL` with the actual GitHub URL:
-
-```markdown
-# Security Policy
-
-FINOS projects support responsible disclosure of security vulnerabilities and adheres to the [FINOS Security Vulnerabilities Responsible Disclosure Policy](https://community.finos.org/docs/governance/Software-Projects/cve-responsible-disclosure). 
-
-If you find something you believe to be a security issue, we encourage and appreciate your report. Please report the issue privately to the [project maintainers]({PROJECT_URL}/blob/main/MAINTAINERS.md) using one of the following methods:
-
-## Reporting a Vulnerability
-
-- **GitHub Security Reports:** In order for the vulnerability reports to reach maintainers as soon as possible, the preferred way is to use the ["Report a vulnerability"]({PROJECT_URL}/security) button under our "Security and quality" tab. This creates a private communication channel between you and the maintainers.
-- **Email:** If you are unable to or have strong reasons not to use the GitHub Security vulnerability reporting feature, please email the maintainers directly and CC: [security@finos.org](mailto:security@finos.org) with a description of the vulnerability, along with relevant details (Impact, Patches, Workarounds, References and Screenshots).
-
-## Vulnerability Process
-
-1. **Report the vulnerability privately** using one of the methods above. Do not create a public GitHub Issue or make any public reference to the vulnerability.
-2. The project team will acknowledge receipt of your report and triage the issue. If a vulnerability is confirmed, the team will work with you to investigate and resolve it. *(Note: Maintainers must review the escalation requirements below during triage).*
-3. Once a fix is available, a release will be made and the vulnerability will be publicly disclosed in accordance with the [FINOS policy](https://community.finos.org/docs/governance/Software-Projects/cve-responsible-disclosure).
-
-## CRA Escalation (For Maintainers)
-
-This project is supported under the Linux Foundation CRA stewardship framework, as described at [https://www.linuxfoundation.org/security](https://www.linuxfoundation.org/security). Security vulnerabilities should be reported through the mechanisms described below, which we will coordinate with our CRA steward. For actively exploited vulnerabilities and severe incidents that may require CRA escalation, please use the project’s emergency security reporting mechanisms as appropriate.
-
-**Project maintainers MUST escalate** the issue to the LF steward at [steward@linuxfoundation.org](mailto:steward@linuxfoundation.org) if the project experiences either of the following:
-
-* **Actively exploited vulnerabilities:** a security vulnerability where the project has reliable evidence that a malicious actor has exploited it.
-* **Severe incident:** a security compromise of the project’s own IT infrastructure.
-
-Ordinary vulnerabilities with no evidence of exploitation are not CRA escalation events. Escalate those that are actively exploited.
-
-
-```
+This is a sample [SECURITY.md](https://github.com/finos/software-project-blueprint/blob/main/SECURITY.md) file that you may copy and edit as appropriate to add to your project; just replace `PROJECT_URL` with the actual GitHub URL:
 
 Once a `SECURITY.md` file is added, you must enable private vulnerability reporting in your repository by going to **Settings** > **Advanced Security** > **Private Vunlerability Reporting** and clicking on "Enable":
 
 ![Private Vulnerability Reporting](private-vulnerability-reporting.png)
 
-If you don't have access to this menu, email [security@finos.org](mailto:security@finos.org) to request private vulnerability reporting to be activated.
+If you don't have access to this menu, email [help@finos.org](mailto:help@finos.org) to request private vulnerability reporting to be activated.
 
-To make sure you're notified when someone reports a vulnerability privately, watch the repository. Click **Watch** and select **All Activity**, or select **Custom** and then **Security alerts**. To receive these notifications by email, go to your [GitHub notification settings](https://github.com/settings/notifications) and, under **Subscriptions**, then **Watching**, select **Email**. For details, see [GitHub's guide to configuring notifications for private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+To make sure you're notified when someone reports a vulnerability privately, watch the repository. Click **Watch** and select **All Activity**, or select **Custom** and then **Security alerts**. To receive these notifications by email, go to your [GitHub notification settings](https://github.com/settings/notifications) and, under **Subscriptions**, then **Watching**, select **Email**. For details, see [GitHub's guide to configuring notifications for private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository#configuring-notifications-for-private-vulnerability-reporting).
 
 ### CRA escalation responsibilities
 
@@ -138,7 +106,7 @@ A typical process for handling a new security vulnerability is as follows. Proje
 
 #### Accepting a new vulnerability
 
-1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. GitHub notifies repository administrators and security managers only if they're watching the repository for all activity or are subscribed to "Security alerts" notifications, and have notifications enabled for the repository (see [Setting up responsible disclosure](#setting-up-responsible-disclosure)).
+1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. GitHub notifies repository administrators and security managers if they're watching the repository for all activity or are subscribed to "Security alerts" notifications, and have notifications enabled for the repository (see [Setting up responsible disclosure](#setting-up-responsible-disclosure)).
 2. The project team acknowledge the report.
 3. The project team investigates the report and either rejects it or accepts it. During triage, maintainers **MUST** review the [CRA escalation criteria](#cra-escalation-responsibilities) and escalate to the LF steward when required.
 4. Optionally, the project team can edit the report if appropriate, and fill in or amend details including the affected/patched versions, severity and [CWE weaknesses](https://cwe.mitre.org/).
