@@ -113,6 +113,8 @@ Once a `SECURITY.md` file is added, you must enable private vulnerability report
 
 If you don't have access to this menu, email [security@finos.org](mailto:security@finos.org) to request private vulnerability reporting to be activated.
 
+To make sure you're notified when someone reports a vulnerability privately, watch the repository. Click **Watch** and select **All Activity**, or select **Custom** and then **Security alerts**. To receive these notifications by email, go to your [GitHub notification settings](https://github.com/settings/notifications) and, under **Subscriptions**, then **Watching**, select **Email**. For details, see [GitHub's guide to configuring notifications for private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository).
+
 ### CRA escalation responsibilities
 
 FINOS projects are supported under the Linux Foundation [CRA stewardship framework](https://www.linuxfoundation.org/security). Maintainers handle ordinary vulnerability reports through the processes on this page and with [security@finos.org](mailto:security@finos.org). Certain events require escalation to the LF CRA steward.
@@ -136,7 +138,7 @@ A typical process for handling a new security vulnerability is as follows. Proje
 
 #### Accepting a new vulnerability
 
-1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. This automatically notifies the maintainers via GitHub notifications.
+1. The person discovering the issue, the reporter, reports the vulnerability privately via GitHub's native disclosure process. GitHub notifies repository administrators and security managers only if they're watching the repository for all activity or are subscribed to "Security alerts" notifications, and have notifications enabled for the repository (see [Setting up responsible disclosure](#setting-up-responsible-disclosure)).
 2. The project team acknowledge the report.
 3. The project team investigates the report and either rejects it or accepts it. During triage, maintainers **MUST** review the [CRA escalation criteria](#cra-escalation-responsibilities) and escalate to the LF steward when required.
 4. Optionally, the project team can edit the report if appropriate, and fill in or amend details including the affected/patched versions, severity and [CWE weaknesses](https://cwe.mitre.org/).
