@@ -57,6 +57,7 @@ module.exports = {
       },      
       "governance/special-interest-groups/intro",
       "governance/meeting-procedures",
+      "governance/project-newsletters",
       "governance/project-votes"
     ],
     'Project Collaboration': [
